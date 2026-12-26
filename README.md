@@ -50,6 +50,7 @@ Alles kommt aus der Umgebung und wird zur Laufzeit gelesen, ein Ändern braucht 
 | `CHECKIN_PUBLIC_KEY_DATEI` | ja* | – | Datei mit dem Public Key im gemeinsamen Volume, ohne Key zeigt das Formular „nicht verfügbar“ |
 | `CHECKIN_PUBLIC_KEY` | ja* | – | Public Key direkt, *nur ohne `CHECKIN_PUBLIC_KEY_DATEI` |
 | `CHECKIN_PRUEFDIALOG` | nein | an | Prüf-Dialog vor dem Absenden, nur `false` oder `0` schalten ihn ab |
+| `CHECKIN_LIMIT_PRO_MINUTE` | nein | `30` | Check-ins pro Minute und IP-Adresse, danach 429. Kunden im selben WLAN teilen sich eine Adresse. Ungültige Werte und Werte unter 1 ergeben den Standard |
 | `CHECKIN_DATENSCHUTZ_URL` | nein | leer | Link im Footer und beim Absende-Knopf, leer = kein Link |
 | `CHECKIN_IMPRESSUM_URL` | nein | leer | Link im Footer, leer = kein Link |
 | `TRUST_PROXY` | nein | `0` | `1` hinter einem eigenen Reverse Proxy |
@@ -108,7 +109,7 @@ Außerdem wichtig:
 
 - **Nur über HTTPS:** Web Crypto gibt es nur über HTTPS oder localhost. Sonst zeigt das Formular einen Fehler und sendet nichts; einen Rückfall auf Klartext gibt es nicht.
 - **Der Server kann den Inhalt nicht prüfen.** Die API muss jeden Datensatz nach dem Entschlüsseln selbst validieren und als ungeprüfte Eingabe behandeln. Auch Dubletten sind möglich.
-- **Spam:** Das Formular ist öffentlich. Versteckter Honeypot und IP-Limit (10 pro Minute, pro Instanz) bremsen nur einfachen Missbrauch.
+- **Spam:** Das Formular ist öffentlich. Versteckter Honeypot und IP-Limit (`CHECKIN_LIMIT_PRO_MINUTE`, pro Instanz) bremsen nur einfachen Missbrauch.
 - **Reverse Proxy:**
   - `TRUST_PROXY=1` setzen, damit das Limit die echte Client-IP sieht, und `X-Forwarded-For` im Proxy überschreiben.
   - Die Größe von Anfragen dort begrenzen (z. B. 64 KB): Die App prüft die Größen erst nach dem Einlesen.

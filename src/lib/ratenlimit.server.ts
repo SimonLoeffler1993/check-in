@@ -1,5 +1,20 @@
 const FENSTER_MS = 60_000;
-const MAX_ANFRAGEN = 10;
+const STANDARD_LIMIT = 30;
+
+// Kunden im selben WLAN teilen sich eine Adresse und damit das Limit.
+// Ungültige Werte und Werte unter 1 ergeben den Standard: abschalten lässt sich das Limit nicht
+function limitAusEnv(): number {
+	const wert = process.env.CHECKIN_LIMIT_PRO_MINUTE?.trim();
+	if (!wert) return STANDARD_LIMIT;
+	const zahl = Number(wert);
+	if (Number.isSafeInteger(zahl) && zahl >= 1) return zahl;
+	console.error(
+		`CHECKIN_LIMIT_PRO_MINUTE ist keine Zahl ab 1, es gilt ${STANDARD_LIMIT}`,
+	);
+	return STANDARD_LIMIT;
+}
+
+const MAX_ANFRAGEN = limitAusEnv();
 
 // Liegt im Arbeitsspeicher, gilt also pro Instanz und bremst nur einfachen Missbrauch
 const anfragen = new Map<string, { anzahl: number; beginn: number }>();
